@@ -12,6 +12,7 @@ fs.writeFile("sample.txt", content, (err) => {
 ```
 
 ## Read content from file
+This is asynchronous way so if we try to assign the content to a variable, it will not work
 ```js
 const fs = require("fs");
 
@@ -19,4 +20,15 @@ fs.readFile("sample.txt", "utf8", (err, data) => {
   if (err) throw err;
   console.log(data);
 });
+```
+
+## Read from file synchronously
+```js
+const fs = require("fs");
+
+const content = fs.readFileSync("sample.txt", "utf8", (err, data) => {
+  if (err) throw err;
+});
+
+console.log(content);
 ```
